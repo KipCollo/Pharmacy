@@ -4,6 +4,7 @@ import { CarouselComponent } from './carousel/carousel.component';
 import { SpecialOffersComponent } from './special-offers/special-offers.component';
 import { FeatureComponent } from './feature/feature.component';
 import { NewArrivalComponent } from './new-arrival/new-arrival.component';
+import { NavbarLinksComponent } from "../../shared/navbar-links/navbar-links.component";
 
 
 @Component({
@@ -14,7 +15,8 @@ import { NewArrivalComponent } from './new-arrival/new-arrival.component';
     SpecialOffersComponent,
     FeatureComponent,
     NewArrivalComponent,
-    CarouselComponent
+    CarouselComponent,
+    NavbarLinksComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'

@@ -11,16 +11,17 @@ import { RequestBuilder } from '../../request-builder';
 import { ProductRequest } from '../../models/product-request';
 
 export interface CreateMedicine$Params {
-      body?: {
-'product': ProductRequest;
-'image': Blob;
-}
+  body?: FormData | {
+    'product': ProductRequest;
+    'image': Blob;
+  }
 }
 
 export function createMedicine(http: HttpClient, rootUrl: string, params?: CreateMedicine$Params, context?: HttpContext): Observable<StrictHttpResponse<string>> {
   const rb = new RequestBuilder(rootUrl, createMedicine.PATH, 'post');
   if (params) {
-    rb.body(params.body, 'application/json');
+    // send multipart/form-data when a FormData body is provided
+    rb.body(params.body as any, 'multipart/form-data');
   }
 
   return http.request(

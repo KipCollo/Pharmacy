@@ -11,3 +11,14 @@ Pharmcy-*.pdf
 Pharmacy-SDD.pdf
 
 docs/*
+logs/*
+
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/

@@ -27,7 +27,6 @@ import {CartStore} from "../../cart/cart-modal/cart.service";
 export class ProductCardComponent {
   private router = inject(Router);
 
-
   @Input() medicine: ProductResponse = {};
   @Input() type: 'list' | 'special_offers' | 'trending' | 'new_arrival'  = 'list' //card type
   protected readonly icons = icons;

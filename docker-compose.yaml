@@ -2,27 +2,46 @@ name: pharmacy
 services:
   pharmacy-ui:
     container_name: pharmacy-ui
-    image: kipcollo:ui
+    build:
+      context: pharmacy-ui
+      dockerfile: dev.dockerfile
     ports:
-      - "80:80"
+      - "4200:4200"
+    depends_on:
+      - pharmacy-api
 
   pharmacy-api:
     container_name: pharmacy-api
-    image: kipcollo
+    build:
+      context: api
+      dockerfile: dev.dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://database:5432/Pharmacy
+      MAIL_HOST: mail
     ports:
       - "8080:8080"
+    depends_on:
+      - mail
+      - database
 
   database:
     container_name: postgres-db
-    image: postgres
+    image: postgres:16.3
     ports:
       - "5430:5430"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: Pharmacy
+    volumes:
+      - "db:/var/lib/postgresql/data"
 
   mail:
     container_name: maildev
-    image: maildev
+    image: maildev/maildev
     ports:
       - "1025:1025"
+      - "1080:1080"
 
 volumes:
   db:

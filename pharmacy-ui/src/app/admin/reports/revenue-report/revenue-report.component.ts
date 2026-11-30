@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RevenueReportResponse } from '../../../services/models/revenue-report-response';
 import { OrderApIsService } from '../../../services/services/order-ap-is.service';
+import { HttpClient } from '@angular/common/http';
 
 type ReportPeriod = 'day' | 'week' | 'month';
 
@@ -14,6 +15,7 @@ type ReportPeriod = 'day' | 'week' | 'month';
 })
 export class RevenueReportComponent {
   private readonly orderService = inject(OrderApIsService);
+  private readonly http = inject(HttpClient);
 
   selectedPeriod = signal<ReportPeriod>('week');
   isLoading = false;
@@ -57,6 +59,25 @@ export class RevenueReportComponent {
     link.href = url;
     link.download = `revenue_report_${this.selectedPeriod()}.csv`;
     link.click();
+  }
+
+  downloadPdf(): void {
+    this.isLoading = true;
+    const period = this.selectedPeriod();
+    this.http.get('/api/orders/reports/revenue.pdf', { params: { period }, responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `revenue_report_${period}.pdf`;
+        link.click();
+        URL.revokeObjectURL(url);
+        this.isLoading = false;
+      },
+      error: () => {
+        this.isLoading = false;
+      }
+    });
   }
 
   private loadReport(): void {

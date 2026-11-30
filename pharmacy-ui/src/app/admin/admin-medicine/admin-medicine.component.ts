@@ -1,5 +1,6 @@
 import { Component, OnInit, signal, inject, computed } from '@angular/core';
 import { ProductResponse } from '../../services/models/product-response';
+import { ProductRequest } from '../../services/models/product-request';
 import { CommonModule, CurrencyPipe, NgClass } from '@angular/common';
 import { MedicineApIsService } from '../../services/services/medicine-ap-is.service';
 import { FormsModule, NgModel } from '@angular/forms';
@@ -149,27 +150,30 @@ export class AdminMedicineComponent implements OnInit {
 
   submitNewProduct() {
     this.applySpecialOfferPrice(this.newProduct as ProductResponse);
-
-    const nextId = Math.max(0, ...this.products().map(p => p.productId ?? 0)) + 1;
-
-    const created: ProductResponse = {
-      productId: nextId,
+    // Build a ProductRequest for the API
+    const productReq: ProductRequest = {
       name: this.newProduct.name,
       manufacturer: this.newProduct.manufacturer,
       price: this.newProduct.price,
-      originalPrice: this.newProduct.originalPrice,
-      discount: this.newProduct.discount,
-      newArrival: this.newProduct.newArrival,
-      trending: this.newProduct.trending,
-      stockQuantity: this.newProduct.stockQuantity,
       description: this.newProduct.description,
-      type: this.newProduct.type as ProductResponse['type']
+      stockQuantity: this.newProduct.stockQuantity,
+      type: this.newProduct.type as ProductRequest['type'],
+      // expiryDate and image omitted for admin quick-create
     };
 
-    this.products.update((list) => [created, ...list]);
-    this.openSnackBar('Product added successfully!', this.action);
-    this.closeAddProduct();
-    this.resetForm();
+    // this.medicineService.createMedicine({ body: { product: productReq } }).subscribe({
+    //   next: (res) => {
+    //     // reload products from server to reflect persisted state
+    //     this.loadProducts();
+    //     this.openSnackBar('Product added successfully!', this.action);
+    //     this.closeAddProduct();
+    //     this.resetForm();
+    //   },
+    //   error: (err) => {
+    //     this.openSnackBar('Unable to add product. Please try again.', this.action);
+    //     console.error(err);
+    //   }
+    // });
   }
 
   // Delete product

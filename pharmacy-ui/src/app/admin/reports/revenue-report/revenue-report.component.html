@@ -6,6 +6,7 @@
 			<button (click)="setPeriod('week')" [class.active]="selectedPeriod() === 'week'">Week</button>
 			<button (click)="setPeriod('month')" [class.active]="selectedPeriod() === 'month'">Month</button>
 			<button (click)="exportCsv()" class="export">Export CSV</button>
+			<button (click)="downloadPdf()" class="export">Download PDF</button>
 		</div>
 	</header>
 
@@ -17,28 +18,28 @@
 	<article class="table-card">
 		<table>
 			<thead>
-			<tr>
-				<th>Date</th>
-				<th>Revenue</th>
-			</tr>
+				<tr>
+					<th>Date</th>
+					<th>Revenue</th>
+				</tr>
 			</thead>
 			<tbody>
 				@if (isLoading) {
-					<tr>
-						<td colspan="2">Loading...</td>
-					</tr>
+				<tr>
+					<td colspan="2">Loading...</td>
+				</tr>
 				} @else {
-					@for (row of revenueRows; track row.date) {
-						<tr>
-							<td>{{ row.date | date:'mediumDate' }}</td>
-							<td>{{ formatCurrency(row.revenue) }}</td>
-						</tr>
-					}
-					@if (revenueRows.length === 0) {
-						<tr>
-							<td colspan="2">No revenue data available</td>
-						</tr>
-					}
+				@for (row of revenueRows; track row.date) {
+				<tr>
+					<td>{{ row.date | date:'mediumDate' }}</td>
+					<td>{{ formatCurrency(row.revenue) }}</td>
+				</tr>
+				}
+				@if (revenueRows.length === 0) {
+				<tr>
+					<td colspan="2">No revenue data available</td>
+				</tr>
+				}
 				}
 			</tbody>
 		</table>
