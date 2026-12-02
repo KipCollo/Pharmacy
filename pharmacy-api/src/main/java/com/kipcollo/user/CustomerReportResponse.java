@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class CustomerReportResponse {
-    private String date; // For week/day: yyyy-MM-dd, for year/month: yyyy-M
+    private String date;
     private int customers;
 }

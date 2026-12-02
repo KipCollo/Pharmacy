@@ -1,7 +1,6 @@
 package com.kipcollo.products;
 
-import com.kipcollo.exceptions.ProductCategoryNotFound;
-import io.micrometer.common.util.StringUtils;
+import com.kipcollo.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,7 +23,7 @@ public class ProductCategoryService {
         return productCategoryRepository
                 .findById(id)
                 .map(mapper::fromProductCategory)
-                .orElseThrow(() ->new ProductCategoryNotFound("Category Not Found!"));
+                .orElseThrow(() ->new ResourceNotFoundException("Category Not Found!"));
     }
 
     @Transactional
@@ -37,7 +36,7 @@ public class ProductCategoryService {
     public void updateProductCategory(ProductCategoryRequest request) {
         var category = productCategoryRepository
                 .findById(request.getId())
-                .orElseThrow(() -> new ProductCategoryNotFound("Category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
         mergeMedicine(category,request);
     }
 

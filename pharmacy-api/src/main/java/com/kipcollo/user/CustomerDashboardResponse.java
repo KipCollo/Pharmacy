@@ -13,7 +13,7 @@ public class CustomerDashboardResponse {
     private long totalCustomers;
     private long activeCustomers;
     private long inactiveCustomers;
-    private List<DailyNewCustomer> newCustomerTrend; // For trading line
+    private List<DailyNewCustomer> newCustomerTrend;
 
 
 }

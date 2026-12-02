@@ -8,9 +8,8 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import com.kipcollo.exceptions.ProductNotFoundException;
 import com.kipcollo.exceptions.ProductPurchaseException;
-import jakarta.persistence.EntityNotFoundException;
+import com.kipcollo.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -52,7 +51,7 @@ public class ProductService {
    public ProductResponse getMedicineById(Integer medicineId) {
        return repository.findById(medicineId)
                .map(mapper::fromProduct)
-               .orElseThrow(() -> new ProductNotFoundException("Product with ID :: " + medicineId + " NOT FOUND"));
+               .orElseThrow(() -> new ResourceNotFoundException("Product with ID :: " + medicineId + " NOT FOUND"));
    }
 
    @Transactional
@@ -67,7 +66,7 @@ public class ProductService {
 
    public void updateMedicine(ProductRequest request) {
            var medicine = repository.findById(request.getMedicineId())
-           .orElseThrow(() -> new ProductNotFoundException("Medicine not found"));
+           .orElseThrow(() -> new ResourceNotFoundException("Medicine not found"));
            mergeMedicine(medicine,request);
        }
 
@@ -202,7 +201,7 @@ public class ProductService {
     public List<ProductResponse> getProductsByCondition(Integer conditionId) {
 
         if (!healthConditionRepository.existsById(conditionId)) {
-            throw new EntityNotFoundException("Condition not found");
+            throw new ResourceNotFoundException("Condition not found");
         }
 
         return repository.findByCondition(conditionId)
@@ -215,7 +214,7 @@ public class ProductService {
     public List<ProductResponse> getProductsByCategory(Integer categoryId) {
 
         if (!categoryRepository.existsById(categoryId)) {
-            throw new EntityNotFoundException("Category not found");
+            throw new ResourceNotFoundException("Category not found");
         }
 
         return repository.findByCategoryId(categoryId)

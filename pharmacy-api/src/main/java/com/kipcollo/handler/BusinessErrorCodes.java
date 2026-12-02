@@ -12,7 +12,8 @@ public enum BusinessErrorCodes {
     NEW_PASSWORD_DOES_NOT_MATCH(301,BAD_REQUEST,"Password does not match"),
     ACCOUNT_DISABLED(302,FORBIDDEN,"Account disabled"),
     ACCOUNT_LOCKED(302,FORBIDDEN, "User Account is locked"),
-    BAD_CREDENTIALS(304,FORBIDDEN,"Login/password incorrect");
+    BAD_CREDENTIALS(304,FORBIDDEN,"Login/password incorrect"),
+    RESOURCE_NOT_FOUND(404,NOT_FOUND,"Resource Not found!");
 
     private final int code;
     private final String description;

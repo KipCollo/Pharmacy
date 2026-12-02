@@ -1,9 +1,6 @@
 package com.kipcollo.handler;
 
-import com.kipcollo.exceptions.CustomerNotFoundException;
 import com.kipcollo.exceptions.BadRequestException;
-import com.kipcollo.exceptions.ProductCategoryNotFound;
-import com.kipcollo.exceptions.ProductNotFoundException;
 import com.kipcollo.exceptions.ResourceNotFoundException;
 import com.kipcollo.exceptions.UnauthorizedException;
 
@@ -49,38 +46,11 @@ public class GlobalExceptionHandler {
                         .build());
     }
 
-    @ExceptionHandler(CustomerNotFoundException.class)
-    public ResponseEntity<ExceptionResponse> handleException(CustomerNotFoundException exp){
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ExceptionResponse.builder()
-                        .businessErrorDescription("Resource not found")
-                        .error(exp.getMessage())
-                        .build());
-    }
-
-    @ExceptionHandler(ProductNotFoundException.class)
-    public ResponseEntity<ExceptionResponse> handleException(ProductNotFoundException exp){
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ExceptionResponse.builder()
-                        .businessErrorDescription("Resource not found")
-                        .error(exp.getMessage())
-                        .build());
-    }
-
-    @ExceptionHandler(ProductCategoryNotFound.class)
-    public ResponseEntity<ExceptionResponse> handleException(ProductCategoryNotFound exp){
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ExceptionResponse.builder()
-                        .businessErrorDescription("Resource not found")
-                        .error(exp.getMessage())
-                        .build());
-    }
-
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ExceptionResponse> handleException(ResourceNotFoundException exp){
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ExceptionResponse.builder()
-                        .businessErrorDescription("Resource not found")
+                        .businessErrorDescription(BusinessErrorCodes.RESOURCE_NOT_FOUND.getDescription())
                         .error(exp.getMessage())
                         .build());
     }
@@ -89,7 +59,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponse> handleException(EntityNotFoundException exp){
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ExceptionResponse.builder()
-                        .businessErrorDescription("Resource not found")
+                        .businessErrorDescription(BusinessErrorCodes.RESOURCE_NOT_FOUND.getDescription())
                         .error(exp.getMessage())
                         .build());
     }
