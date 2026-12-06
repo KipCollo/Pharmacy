@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 import io.micrometer.common.util.StringUtils;
 import jakarta.transaction.Transactional;
 
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -39,6 +40,7 @@ public class UserService implements UserDetailsService {
                 .orElseThrow(() -> new UsernameNotFoundException("User not found!"));
     }
 
+    @Cacheable("users")
     public List<UserResponse> getAllCustomers() {
         return repo.findAll()
                 .stream()

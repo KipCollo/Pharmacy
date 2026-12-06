@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import com.kipcollo.exceptions.ProductPurchaseException;
 import com.kipcollo.exceptions.ResourceNotFoundException;
 import jakarta.transaction.Transactional;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -31,6 +32,7 @@ public class ProductService {
    private final ProductCategoryRepository categoryRepository;
 
    @Transactional
+   @Cacheable("products")
    public PageResponse<ProductResponse> getAllMedicine(int page, int size ) {
        Pageable pageable = PageRequest.of(page, size, Sort.by("createdDate").descending());
        Page<Product> medicines = repository.findAllDisplayableMedicine(pageable);
